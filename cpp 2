@@ -1,0 +1,30 @@
+#include <iostream>
+#include <math.h>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Ukrainian");
+
+    int m, n;
+    cout << "Введіть значення m: ";
+    cin >> m;
+    cout << "Введіть значення n: ";
+    cin >> n;
+
+    // Зберігаємо початкові значення у допоміжні змінні для звіту на екрані
+    int m_before = m;
+    int n_before = n;
+
+    // У виразі m + --n спочатку виконується префіксний декремент (--n),
+    // потім додавання з m
+    int temp_n = --n;
+    int result = m + temp_n;
+
+    cout << "\n--- Звіт про обчислення виразу m + --n ---" << endl;
+    cout << "Значення змінних ДО розрахунку:    m = " << m_before << ", n = " << n_before << endl;
+    cout << "Результат обчислення (m + --n):    " << result << endl;
+    cout << "Значення змінних ПІСЛЯ розрахунку: m = " << m << ", n = " << n << endl;
+
+    return 0;
+}
