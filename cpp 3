@@ -1,0 +1,35 @@
+#include <iostream>
+#include <iomanip>
+#include <math.h>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Ukrainian");
+
+    // Вхідні змінні — координати вершин трикутника
+    double x1, y1, x2, y2, x3, y3;
+
+    cout << "Введіть координати вершини A (x1 y1): ";
+    cin >> x1 >> y1;
+    cout << "Введіть координати вершини B (x2 y2): ";
+    cin >> x2 >> y2;
+    cout << "Введіть координати вершини C (x3 y3): ";
+    cin >> x3 >> y3;
+
+    // Проміжні змінні
+    double d1 = x1 * (y2 - y3);
+    double d2 = x2 * (y3 - y1);
+    double d3 = x3 * (y1 - y2);
+    double sum = d1 + d2 + d3;
+    double mod_sum = fabs(sum);
+
+    // Вихідна змінна — площа трикутника
+    double S = 0.5 * mod_sum;
+
+    cout << fixed << setprecision(4);
+    cout << "\n--- Результат обчислення ---" << endl;
+    cout << "Площа трикутника S = " << S << endl;
+
+    return 0;
+}
